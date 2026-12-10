@@ -1,4 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
+  /* ================= RSVP WHATSAPP CONFIG ================= */
+  const RSVP_WHATSAPP_NUMBER = '919001813466'; // +919001813466 (wa.me requires digits without '+')
+
   /* ================= HELPER: ROYAL TOAST ================= */
   const royalToast = document.getElementById('royalToast');
   let toastTimer;
@@ -618,6 +621,14 @@ document.addEventListener('DOMContentLoaded', () => {
   let attendance = 'Joyfully Yes';
   let guests = 1;
 
+  const rsvpForm = document.getElementById('rsvpForm');
+  const guestNameEl = document.getElementById('guestName');
+  const guestPhoneEl = document.getElementById('guestPhone');
+  const guestCountEl = document.getElementById('guestCount');
+  const guestMsgEl = document.getElementById('guestMsg');
+  const vipBadge = document.getElementById('vipConfirmedBadge');
+  const vipGuestTitle = document.getElementById('vipGuestTitle');
+
   document.querySelectorAll('.side-opt').forEach((btn) => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.side-opt').forEach((b) => b.classList.remove('active'));
@@ -637,41 +648,67 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('decGuest').addEventListener('click', () => {
     if (guests > 1) {
       guests--;
-      document.getElementById('guestCount').textContent = guests;
+      guestCountEl.textContent = guests;
     }
   });
 
   document.getElementById('incGuest').addEventListener('click', () => {
     if (guests < 15) {
       guests++;
-      document.getElementById('guestCount').textContent = guests;
+      guestCountEl.textContent = guests;
     }
   });
 
-  document.getElementById('rsvpForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = document.getElementById('guestName').value.trim();
-    const phone = document.getElementById('guestPhone').value.trim();
-    const msg = document.getElementById('guestMsg').value.trim();
+  function buildWhatsAppRsvpUrl(payload) {
+    const lines = [
+      '*Royal Wedding RSVP — Dr. Manasvi & Dr. Anant*',
+      '24 Jan 2027 • Mansingh Palace & Resort, Jhalawar',
+      '',
+      `*Name:* ${payload.name}`,
+      `*Phone:* ${payload.phone}`,
+      `*Side:* ${payload.side}`,
+      `*Response:* ${payload.attendance}`,
+      `*Guests:* ${payload.guests}`,
+      `*Wishes:* ${payload.message || 'Heartiest Congratulations!'}`
+    ];
+    return `https://wa.me/${RSVP_WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+  }
 
-    const vipBadge = document.getElementById('vipConfirmedBadge');
-    const vipGuestTitle = document.getElementById('vipGuestTitle');
-    if (vipBadge && vipGuestTitle) {
-      vipGuestTitle.textContent = `${name} (${guestSide}) • ${guests} Guest(s) • ${attendance}`;
-      vipBadge.classList.remove('hidden');
-    }
+  if (rsvpForm) {
+    rsvpForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = guestNameEl ? guestNameEl.value.trim() : '';
+      const phone = guestPhoneEl ? guestPhoneEl.value.trim() : '';
+      const msg = guestMsgEl ? guestMsgEl.value.trim() : '';
 
-    const text =
-      `*Royal Wedding RSVP — Dr. Manasvi & Dr. Anant (24 Jan 2027)*%0A` +
-      `Name: ${encodeURIComponent(name)}%0A` +
-      `Phone: ${encodeURIComponent(phone)}%0A` +
-      `Side: ${encodeURIComponent(guestSide)}%0A` +
-      `Response: ${encodeURIComponent(attendance)}%0A` +
-      `Guests: ${guests}%0A` +
-      `Wishes: ${encodeURIComponent(msg || 'Heartiest Congratulations!')}`;
+      if (!name || !phone) {
+        showRoyalToast('Please enter your name and phone number.');
+        return;
+      }
 
-    window.open(`https://wa.me/918858606910?text=${text}`, '_blank');
-  });
+      const payload = {
+        name,
+        phone,
+        side: guestSide,
+        attendance,
+        guests,
+        message: msg
+      };
+
+      if (vipBadge && vipGuestTitle) {
+        vipGuestTitle.textContent = `${name} (${guestSide}) • ${guests} Guest(s) • ${attendance}`;
+        vipBadge.classList.remove('hidden');
+      }
+
+      const waUrl = buildWhatsAppRsvpUrl(payload);
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+      rsvpForm.reset();
+      guests = 1;
+      if (guestCountEl) guestCountEl.textContent = '1';
+      showRoyalToast('Opening WhatsApp RSVP for +91 90018 13466... ✨');
+    });
+  }
 
   const saveVcardBtn = document.getElementById('saveVcardBtn');
   if (saveVcardBtn) {
@@ -681,7 +718,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'VERSION:3.0',
         'FN:Dr. Manasvi & Dr. Anant Royal Wedding',
         'ORG:Verma Family - Jhalawar',
-        'TEL;TYPE=CELL:+918858606910',
+        `TEL;TYPE=CELL:+${RSVP_WHATSAPP_NUMBER}`,
         'ADR;TYPE=WORK:;;Mansingh Palace & Resort, Vrindavan, NH 52 Kota Road;Jhalawar;Rajasthan;;India',
         'NOTE:Royal Wedding Celebrations on 22-24 January 2027 at Mansingh Palace & Resort, Jhalawar.',
         'END:VCARD'
