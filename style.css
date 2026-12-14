@@ -535,7 +535,8 @@ img {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  overflow: visible;
+  margin-bottom: 14px;
   color: #fff;
 }
 
@@ -627,23 +628,23 @@ img {
 
 .scroll-cue {
   position: absolute;
-  bottom: 22px;
+  bottom: -6px;
   z-index: 12;
   text-decoration: none;
   color: #fff3d6;
   background: rgba(43, 10, 16, 0.62);
   border: 1px solid rgba(229, 195, 123, 0.5);
-  padding: 6px 16px;
+  padding: 5px 14px;
   border-radius: 24px;
   backdrop-filter: blur(4px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
+  gap: 1px;
   font-family: 'Montserrat', sans-serif;
-  font-size: 9.5px;
+  font-size: 9px;
   font-weight: 600;
-  letter-spacing: 2.8px;
+  letter-spacing: 2.6px;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
 }
 
@@ -2140,27 +2141,3 @@ img {
 #scrollProgress {
   display: none !important;
 }
-
-/* Move SCROLL DOWN below the hero bottom text so it never covers JANUARY 2027 • JHALAWAR */
-.hero-section {
-  padding-bottom: 18px !important;
-  overflow: visible !important;
-}
-
-.scroll-down,
-.scroll-down-btn,
-.scroll-indicator,
-[class*="scroll-down"] {
-  position: relative !important;
-  top: auto !important;
-  bottom: auto !important;
-  left: auto !important;
-  transform: none !important;
-  margin: 12px auto 16px auto !important;
-  display: flex !important;
-  align-items: center;
-  justify-content: center;
-  width: fit-content;
-  z-index: 6;
-}
-
