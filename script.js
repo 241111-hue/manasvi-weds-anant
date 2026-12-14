@@ -22,6 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
   (function resolveGateImage(index) {
     if (index >= gateCandidates.length) return;
     const probe = new Image();
+    probe.decoding = 'async';
     probe.onload = () => {
       document.querySelectorAll('.gate-door').forEach((door) => {
         door.style.backgroundImage = `url('${gateCandidates[index]}')`;
@@ -53,6 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
   (function resolvePalaceImage(index) {
     if (index >= palaceCandidates.length) return;
     const probe = new Image();
+    probe.decoding = 'async';
     probe.onload = () => {
       if (heroPalaceImg) {
         heroPalaceImg.src = palaceCandidates[index];
@@ -92,7 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   setTimeout(() => {
     if (preloader) preloader.classList.add('hidden');
-  }, 1200);
+  }, 1100);
 
   /* ================= 0B. PERSONALIZED ?guest= LINK GREETING ================= */
   const urlParams = new URLSearchParams(window.location.search);
@@ -114,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const TARGET_VOL = 0.75;
   bgMusic.loop = true;
   bgMusic.volume = 0;
-  bgMusic.preload = 'auto';
+  bgMusic.preload = 'metadata';
   bgMusic.setAttribute('playsinline', '');
   bgMusic.setAttribute('webkit-playsinline', '');
   document.body.appendChild(bgMusic);
@@ -234,11 +236,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const petalLayer = document.getElementById('petalLayer');
   const petalColors = ['#f4acb7', '#ffccd5', '#e5c37b', '#f8ad9d'];
 
-  function spawnFallingPetals(count = 16, fastBurst = false) {
+  function spawnFallingPetals(count = 10, fastBurst = false) {
     for (let i = 0; i < count; i++) {
       const petal = document.createElement('span');
       petal.className = 'petal';
-      const size = Math.random() * 8 + 7;
+      const size = Math.random() * 7 + 6;
       petal.style.width = `${size}px`;
       petal.style.height = `${size * 0.75}px`;
       petal.style.left = `${Math.random() * 100}%`;
@@ -248,23 +250,23 @@ document.addEventListener('DOMContentLoaded', () => {
         petal.style.animationDelay = `${Math.random() * 0.4}s`;
         setTimeout(() => petal.remove(), 5800);
       } else {
-        petal.style.animationDuration = `${Math.random() * 7 + 8}s`;
+        petal.style.animationDuration = `${Math.random() * 8 + 9}s`;
         petal.style.animationDelay = `${Math.random() * 6}s`;
       }
       petalLayer.appendChild(petal);
     }
   }
 
-  spawnFallingPetals(16, false);
+  spawnFallingPetals(10, false);
 
   const heroFireflies = document.getElementById('heroFireflies');
   if (heroFireflies) {
-    for (let i = 0; i < 18; i++) {
+    for (let i = 0; i < 10; i++) {
       const ff = document.createElement('span');
       ff.className = 'firefly';
       ff.style.left = `${Math.random() * 94 + 3}%`;
       ff.style.top = `${Math.random() * 88 + 6}%`;
-      ff.style.animationDuration = `${Math.random() * 3 + 2.5}s`;
+      ff.style.animationDuration = `${Math.random() * 3.5 + 3}s`;
       ff.style.animationDelay = `${Math.random() * 3}s`;
       heroFireflies.appendChild(ff);
     }
@@ -273,14 +275,14 @@ document.addEventListener('DOMContentLoaded', () => {
   let lastSparkleTime = 0;
   function createSparkleTrail(x, y) {
     const now = Date.now();
-    if (now - lastSparkleTime < 45) return;
+    if (now - lastSparkleTime < 90) return;
     lastSparkleTime = now;
     const sp = document.createElement('span');
     sp.className = 'cursor-sparkle';
     sp.style.left = `${x}px`;
     sp.style.top = `${y}px`;
     document.body.appendChild(sp);
-    setTimeout(() => sp.remove(), 860);
+    setTimeout(() => sp.remove(), 800);
   }
 
   window.addEventListener('mousemove', (e) => createSparkleTrail(e.clientX, e.clientY), { passive: true });
@@ -297,7 +299,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!gateOverlay.classList.contains('opening')) {
       playRoyalTempleChime();
       startWeddingMusic();
-      spawnFallingPetals(24, true);
+      spawnFallingPetals(18, true);
       gateOverlay.classList.add('opening');
       setTimeout(() => {
         gateOverlay.classList.add('opened');
@@ -336,7 +338,7 @@ document.addEventListener('DOMContentLoaded', () => {
       blessingCount++;
       localStorage.setItem('ma_blessing_count_v2', String(blessingCount));
       blessingCountLabel.textContent = `${blessingCount.toLocaleString('en-IN')} Blessings Showered`;
-      spawnFallingPetals(32, true);
+      spawnFallingPetals(20, true);
       showRoyalToast('🌸 Blessings Showered on Dr. Manasvi & Dr. Anant!');
     });
   }
@@ -351,17 +353,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function triggerScratchConfetti() {
     const colors = ['#f4acb7', '#e5c37b', '#ffccd5', '#d4a13b', '#9e1c2b'];
-    for (let i = 0; i < 34; i++) {
+    for (let i = 0; i < 24; i++) {
       const piece = document.createElement('span');
       piece.className = 'confetti-piece';
-      const angle = (Math.PI * 2 * i) / 34 + (Math.random() * 0.25);
-      const dist = 85 + Math.random() * 95;
+      const angle = (Math.PI * 2 * i) / 24 + (Math.random() * 0.25);
+      const dist = 85 + Math.random() * 90;
       piece.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
       piece.style.setProperty('--ty', `${Math.sin(angle) * dist - 15}px`);
-      piece.style.setProperty('--rot', `${Math.random() * 540 - 270}deg`);
+      piece.style.setProperty('--rot', `${Math.random() * 360 - 180}deg`);
       piece.style.background = colors[i % colors.length];
       scratchBox.appendChild(piece);
-      setTimeout(() => piece.remove(), 1650);
+      setTimeout(() => piece.remove(), 1550);
     }
   }
 
@@ -509,7 +511,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (Date.now() < pauseAutoSlideUntil) return;
     slideIdx = (slideIdx + 1) % slides.length;
     focusSlide(slideIdx, true);
-  }, 3800);
+  }, 4200);
 
   const photoLightbox = document.getElementById('photoLightbox');
   const lightboxImg = document.getElementById('lightboxImg');
@@ -553,15 +555,15 @@ document.addEventListener('DOMContentLoaded', () => {
       heartSyncCount.textContent = `${heartCount.toLocaleString('en-IN')} Hearts Sent to Dr. Manasvi & Dr. Anant`;
 
       const rect = heartSyncBtn.getBoundingClientRect();
-      for (let i = 0; i < 4; i++) {
+      for (let i = 0; i < 3; i++) {
         const h = document.createElement('span');
         h.className = 'floating-mini-heart';
         h.textContent = '♥';
         h.style.left = `${rect.left + rect.width / 2}px`;
         h.style.top = `${rect.top}px`;
-        h.style.setProperty('--hx', `${(Math.random() - 0.5) * 90}px`);
+        h.style.setProperty('--hx', `${(Math.random() - 0.5) * 80}px`);
         document.body.appendChild(h);
-        setTimeout(() => h.remove(), 1250);
+        setTimeout(() => h.remove(), 1200);
       }
     });
   }
@@ -735,7 +737,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ================= 8. SCROLL PROGRESS, 3D CARD TILT & REVEAL ================= */
+  /* ================= 8. SCROLL PROGRESS, STEADY CARDS & REVEAL ================= */
   const scrollProgress = document.getElementById('scrollProgress');
 
   window.addEventListener('scroll', () => {
@@ -747,15 +749,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { passive: true });
 
   document.querySelectorAll('.tilt-card').forEach((card) => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      card.style.transform = `perspective(900px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`;
-    });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = '';
-    });
+    card.style.transform = 'none';
   });
 
   const observer = new IntersectionObserver(
@@ -766,7 +760,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
     },
-    { threshold: 0.14 }
+    { threshold: 0.12 }
   );
 
   document.querySelectorAll('.reveal-up').forEach((el) => observer.observe(el));

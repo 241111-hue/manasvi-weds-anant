@@ -37,7 +37,7 @@ body {
 img {
   max-width: 100%;
   height: auto;
-  image-rendering: -webkit-optimize-contrast;
+  image-rendering: auto;
 }
 
 /* ================= TOP METALLIC GOLD SCROLL PROGRESS BAR ================= */
@@ -95,7 +95,7 @@ img {
 
 @keyframes sparkleFade {
   0% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
-  100% { opacity: 0; transform: translate(-50%, -18px) scale(0.2); }
+  100% { opacity: 0; transform: translate(-50%, -75%) scale(0.3); }
 }
 
 /* ================= SMOOTH ROYAL PRELOADER ================= */
@@ -180,16 +180,10 @@ img {
 }
 
 @keyframes fallPetal {
-  0% {
-    transform: translateY(-20px) rotate(0deg) translateX(0);
-    opacity: 0;
-  }
+  0% { transform: translateY(-20px) rotate(0deg) translateX(0); opacity: 0; }
   15% { opacity: 0.65; }
   85% { opacity: 0.5; }
-  100% {
-    transform: translateY(105vh) rotate(360deg) translateX(28px);
-    opacity: 0;
-  }
+  100% { transform: translateY(105vh) rotate(360deg) translateX(24px); opacity: 0; }
 }
 
 /* ================= SUBTLE NATURAL GOLDEN SHEEN ================= */
@@ -237,12 +231,12 @@ img {
 
 @keyframes gentleSheen {
   0%, 55% { left: -120%; }
-  100% { left: 165%; }
+  100% { left: 160%; }
 }
 
 @keyframes gentleCardSheen {
   0%, 60% { left: -130%; }
-  100% { left: 170%; }
+  100% { left: 160%; }
 }
 
 /* ================= SCRATCH REVEAL CONFETTI BURST ================= */
@@ -259,15 +253,9 @@ img {
 }
 
 @keyframes burstConfetti {
-  0% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(0.6) rotate(0deg);
-  }
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(0.6) rotate(0deg); }
   80% { opacity: 0.9; }
-  100% {
-    opacity: 0;
-    transform: translate(var(--tx), var(--ty)) scale(1.1) rotate(var(--rot));
-  }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--tx, 60px)), calc(-50% + var(--ty, -60px))) scale(1) rotate(var(--rot, 180deg)); }
 }
 
 /* ================= FLOATING VINYL MUSIC BUTTON + SOUND-REACTIVE GLOW ================= */
@@ -295,7 +283,7 @@ img {
 
 @keyframes beatPulseGlow {
   0% { box-shadow: 0 0 10px rgba(229, 195, 123, 0.45), 0 6px 18px rgba(0, 0, 0, 0.5); }
-  100% { box-shadow: 0 0 24px rgba(245, 208, 122, 0.95), 0 0 36px rgba(184, 137, 54, 0.6); }
+  100% { box-shadow: 0 0 22px rgba(229, 195, 123, 0.9), 0 8px 24px rgba(0, 0, 0, 0.6); }
 }
 
 .vinyl-disc {
@@ -336,7 +324,8 @@ img {
 }
 
 @keyframes spinDisc {
-  to { transform: rotate(360deg); }
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
 
 /* ================= GATE & WAX SEAL OVERLAY (EXACT CENTER FULL-HEIGHT ROYAL GATE) ================= */
@@ -1206,7 +1195,7 @@ img {
 
 @keyframes floatHeartUp {
   0% { opacity: 1; transform: translate(-50%, 0) scale(0.8); }
-  100% { opacity: 0; transform: translate(var(--hx), -90px) scale(1.4); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--hx, 0px)), -65px) scale(1.25); }
 }
 
 /* ================= SECTION 5: OUR STORY ================= */
@@ -1475,7 +1464,7 @@ img {
 @keyframes flyVertical {
   0% { top: 6px; opacity: 0.4; }
   50% { top: 32px; opacity: 1; }
-  100% { top: 56px; opacity: 0.4; }
+  100% { top: 54px; opacity: 0.4; }
 }
 
 /* ================= SECTION 7: WITH BLESSINGS, SHAGUN LIFAFA & WALL ================= */
@@ -2134,3 +2123,14 @@ img {
   opacity: 1;
   transform: translateY(0);
 }
+
+.app-shell {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  min-height: 100vh;
+  background: var(--bg-blush);
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.55);
+  overflow-x: clip;
+}
+
