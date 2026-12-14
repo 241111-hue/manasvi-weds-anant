@@ -73,7 +73,14 @@ def update_css(path: Path) -> None:
 
     content = path.read_text(encoding="utf-8")
 
-    # Hide top yellow progress bar & stop SCROLL DOWN from covering bottom banner text
+    # Remove earlier SCROLL DOWN bottom override if present
+    content = re.sub(
+        r"\n/\*\s*Keep SCROLL DOWN clear of the hero bottom date/venue banner text\s*\*/.*?(?=\n/\*|\Z)",
+        "",
+        content,
+        flags=re.DOTALL,
+    )
+
     fix_css = """
 /* Hide top yellow progress bar */
 .scroll-progress-bar,
@@ -81,19 +88,30 @@ def update_css(path: Path) -> None:
   display: none !important;
 }
 
-/* Keep SCROLL DOWN clear of the hero bottom date/venue banner text */
+/* Move SCROLL DOWN below the hero bottom text so it never covers JANUARY 2027 • JHALAWAR */
 .hero-section {
-  padding-bottom: 58px;
+  padding-bottom: 18px !important;
+  overflow: visible !important;
 }
 
+.scroll-down,
 .scroll-down-btn,
 .scroll-indicator,
 [class*="scroll-down"] {
-  bottom: 10px !important;
-  z-index: 5;
+  position: relative !important;
+  top: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  transform: none !important;
+  margin: 12px auto 16px auto !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  z-index: 6;
 }
 """
-    if "/* Keep SCROLL DOWN clear of the hero bottom date/venue banner text */" not in content:
+    if "/* Move SCROLL DOWN below the hero bottom text" not in content:
         content = content.rstrip() + "\n" + fix_css + "\n"
 
     path.write_text(content, encoding="utf-8")
