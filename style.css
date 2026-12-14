@@ -2141,3 +2141,15 @@ img {
   display: none !important;
 }
 
+/* Keep SCROLL DOWN clear of the hero bottom date/venue banner text */
+.hero-section {
+  padding-bottom: 58px;
+}
+
+.scroll-down-btn,
+.scroll-indicator,
+[class*="scroll-down"] {
+  bottom: 10px !important;
+  z-index: 5;
+}
+

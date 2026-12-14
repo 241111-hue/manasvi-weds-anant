@@ -73,16 +73,28 @@ def update_css(path: Path) -> None:
 
     content = path.read_text(encoding="utf-8")
 
-    # Hide top yellow progress line cleanly without altering gate or preloader
-    hide_progress = """
+    # Hide top yellow progress bar & stop SCROLL DOWN from covering bottom banner text
+    fix_css = """
 /* Hide top yellow progress bar */
 .scroll-progress-bar,
 #scrollProgress {
   display: none !important;
 }
+
+/* Keep SCROLL DOWN clear of the hero bottom date/venue banner text */
+.hero-section {
+  padding-bottom: 58px;
+}
+
+.scroll-down-btn,
+.scroll-indicator,
+[class*="scroll-down"] {
+  bottom: 10px !important;
+  z-index: 5;
+}
 """
-    if "/* Hide top yellow progress bar */" not in content:
-        content = content.rstrip() + "\n" + hide_progress + "\n"
+    if "/* Keep SCROLL DOWN clear of the hero bottom date/venue banner text */" not in content:
+        content = content.rstrip() + "\n" + fix_css + "\n"
 
     path.write_text(content, encoding="utf-8")
     print(f"[OK] Updated {path.name}.")
